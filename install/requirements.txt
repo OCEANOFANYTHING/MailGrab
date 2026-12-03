@@ -9,7 +9,7 @@ cursor
 dnspython
 idna
 lxml
-mcp==1.30.0
+mcp==2.3.0
 mypy-extensions
 pathspec
 platformdirs
