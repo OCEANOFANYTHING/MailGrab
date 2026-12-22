@@ -394,6 +394,13 @@ if __name__ == "__main__":
             found.add(f"{localPart}@{domain}.{tld}")
         return found
 
+    def _robotsName(userAgent):
+        # The name robots.txt groups are matched against. RobotFileParser compares only
+        # what comes before the first "/", which for "Mozilla/5.0 (compatible; MailGrab/2.0; ...)"
+        # is "Mozilla", so a "User-agent: MailGrab" group would never apply.
+        named = re.search(r"\bcompatible;\s*([^\s/;)]+)", userAgent)
+        return named.group(1) if named else userAgent
+
     def _isAllowedByRobots(url, robotsCache, session, timeoutSeconds, userAgent):
         parts = up.urlsplit(url)
         origin = "{}://{}".format(parts.scheme, parts.netloc)
@@ -411,7 +418,7 @@ if __name__ == "__main__":
                 parser = None
             robotsCache[origin] = parser
         parser = robotsCache[origin]
-        return parser is None or parser.can_fetch(userAgent, url)
+        return parser is None or parser.can_fetch(_robotsName(userAgent), url)
 
     def _crawlDelayFor(url, robotsCache, userAgent):
         # robots.txt's own Crawl-delay, if any, for the url's origin (already fetched/cached
@@ -421,7 +428,7 @@ if __name__ == "__main__":
         parser = robotsCache.get(origin)
         if parser is None:
             return 0.0
-        delay = parser.crawl_delay(userAgent)
+        delay = parser.crawl_delay(_robotsName(userAgent))
         return float(delay) if delay else 0.0
 
     def _urlsFromSitemap(seedUrl, session, timeoutSeconds):

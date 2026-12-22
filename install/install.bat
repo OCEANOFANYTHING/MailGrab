@@ -1,2 +1,2 @@
 @echo off
-python -u install.py
+python -u "%~dp0install.py"

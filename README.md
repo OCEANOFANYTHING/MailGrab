@@ -1,7 +1,7 @@
 <p align="center" width="100%">
     <img width="100%" align="center" src="https://oceanofanything.github.io/MailGrab/MailGrab.png"/>
     <div align="center">
-    <a href="https://www.python.org/downloads/release/python-3912/" title="Go to Python homepage"><img src="https://img.shields.io/badge/Python-3.9-lemonyellow?logo=python&logoColor=white" alt="Made with Python"></a>
+    <a href="https://www.python.org/downloads/" title="Go to Python homepage"><img src="https://img.shields.io/badge/Python-3.11%2B-lemonyellow?logo=python&logoColor=white" alt="Made with Python"></a>
       <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/oceanofanything/MailGrab?style=flat">
   <a href="https://github.com/OCEANOFANYTHING/MailGrab/releases/tag/v2.0.0" title="Go to the v2.0.0 release"><img alt="GitHub Repo Version" src="https://img.shields.io/github/v/release/OCEANOFANYTHING/MailGrab?style=flat&color=brightgreen&label=Version"></a>
   <a target="_blank" href="LICENSE" title="License: MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
@@ -29,7 +29,7 @@
 
   
 
-- Python 3.9+ (keep Scrawling To See Installation Tutorial)
+- Python 3.11 Or Newer ([Download](https://www.python.org/downloads/))
 
 - Windows/Linux/Mac
 
@@ -37,219 +37,47 @@
 
 - Internet Connection (Obviously😜)
 
-  
-
 ##  Installation
 
 Clone The Repo From Official Page Of **OCEAN OF ANYTHING OFFICIAL** And Change Directory To MailGrab
 
-```
+```shell
 git clone https://github.com/oceanofanything/MailGrab
 cd MailGrab
 ```
 
 ###  Windows
 
-Just Run The `install.bat` File And Wait For The Installation To Complete.
+```shell
+python install/install.py
+```
 
-  
+###  Linux And Mac
+
+Install Into A Virtual Environment. You Don't Need Root Or Sudo, And Most New Linux Systems Refuse To Install Packages Outside One.
 
 ```shell
-install.bat
+python3 -m venv .venv
+source .venv/bin/activate
+python install/install.py
 ```
 
-or
+Run `source .venv/bin/activate` Again Whenever You Open A New Terminal.
 
-```shell
-python -u install.py
-```
+The Installer Just Runs `pip install -r requirements.txt`, So You Can Type That Yourself Instead. If Something Can't Be Installed, It Says So And Stops.
 
-  
-
-###  Linux
-
-Its Just Simple As That 😎. Just Run The Following Command And Wait For The Installation To Complete🙂.
-
-  
-  
-
-```shell
-sudo python -u install.py
-```
-
-  
-
-> ProTip! It's Necessary To Run Tis In Root Or Sudo
-
-  
-
-###  Mac
-
-  
-  
-  
-
-#####  Install Python 3.9 (For Kids Who Dont Know How To Install Python 3.9)
-
-  
-
-
-Go And Visit The Official Page Of Python. Then Install Python On Your System. Make Sure To Install Python Version 3.9.0. To Prevent Any ~~Mistake~~ Please Use Link Bellow
-
-You Can Also Install From This [Link](https://www.python.org/downloads/release/python-390/)
-
-##### For Linux Or Ubuntu
-
-Install Python 3.9 In Linux.
-
-  
-
-1. ##### Step 1 - Install supporting additional packages
-
-```
-sudo apt install software-properties-common
-```
-
-  
-
-2. ##### Step 2 - Add Deadsnakes Ppa Repository To Install Latest Python 3.9
-
-Open Terminal And Enter The Following Command
-
-```shell
-sudo add-apt-repository ppa:deadsnakes/ppa
-```
-
-  
-  
-
-3. ##### Step 3 - Update Ubuntu/Kali Repository
-
-```
-sudo apt update
-```
-
-  
-  
-
-4. ##### Step 4 - Install latest Python 3 (Version 3.9.0)
-
-```
-sudo apt install python3.9
-```
-
-  
-  
-
-5. ##### Step 5 - Check python version
-
-```shell
-python --version
-```
-
-##### Installing Pip (Only For Linux Or Ubuntu)
-
-By-default _python3-pip_ is not installed in Ubuntu 20.04 and installing it from **apt** will install old pip package. So let's see step by step installation of latest **python3-pip** **version (20.3.3)**. It will be a two-step process, first, we will install **pip 20.0.2** using the apt repository. Then, download and install the latest pip package i.e. 20.3.3 version.
-
-  
-
-1. ##### Step 1 - Install python3-pip package using apt command
-
-```
-sudo apt install python3-pip
-```
-
-  
-  
-
-2. ##### Step 2 - Check python3-pip version
-
-  
-
-Here pip version 20.0.2 got installed and we need to **upgrade** it to version 20.3.3. Installing package 3.8 from **apt** will help to meet all dependent packages and libraries which will be required for **pip 20.3.3**. If you will skip this step, you may get dependent modules error.
-
-  
-  
-
-3. ##### Step 3 - Install **curl** command first.
-
-  
-
-If curl is already installed your system, you can skip this step. Most of the Ubuntu 20.04 don't have curl installed by default. So use **apt install** command to install it. **Curl** is required to execute _step 4_.
-
-  
-
-```shell
-sudo apt install curl
-```
-
-  
-  
-
-4. ##### Step 4 - Download pip from **bootstrap.pypa.io** website
-
-Now you need to **download get pip** from bootstrap.pypa.io website using **curl** command as shown in image.
-
-```shell
-curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-```
-
-  
-  
-
-5. ##### Step 5- Upgrade python3-pip version to pip-20.3.3
-
-  
-
-Run **python3.9** command to execute "get-pip.py" package file you downloaded. It will automatically download and install the latest pip in your Ubuntu/Kali Linux.
-
-```shell
-sudo python3.9 get-pip.py
-```
-
-  
-  
-
-6. ##### Step 6 (optional)- Add pip3.9 directory to PATH.
-
-This can be achieved by editing **/etc/environment** file using your favourite editor. Otherwise, exporting and appending "**PATH**" variable for the local user profile will also do the trick. Make sure you add _~/.local/bin/_ in PATH variable.
-
-```
-export PATH=~/.local/bin/:$PATH
-```
-
-  
-  
-
-7. ##### Step 7 - Check pip version
-
-```shell
-pip3.9 --version
-```
-
-  
-  
-
-**Congrats**!! till this point you have installed latest Python 3.9.0 and pip 20.3.3 successfully.
-
-  
-
-#### Install Required Modules
-
-```shell
-pip install -r requirements.txt
-```
+###  Start It
 
 ##### For Windows
 
-If You Are On Windows Machine, You Can Just Run `windows.bat` FileTo Start The Program Directly.
+If You Are On Windows Machine, You Can Just Run `windows.bat` File To Start The Program Directly.
 
 You Can Also Do It Manually-
 
 Just Open Powershell Or Command Prompt And Then Type Following Command
 
 ```
-python -m MailGrab.py
+python MailGrab.py
 ```
 
 ##### For Linux
@@ -259,7 +87,7 @@ For Linux Users, You Just Have To Type The Same Thing To Terminal.
 Just Open Terminal And Type The Following Command
 
 ```
-python -m MailGrab.py
+python MailGrab.py
 ```
 
 ## Usage

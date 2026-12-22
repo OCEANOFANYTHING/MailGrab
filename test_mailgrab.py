@@ -240,6 +240,23 @@ class CrawlCorrectnessTest(MailGrabTestCase):
         ignoredEmails = self._resultsJson()["emails"]
         self.assertIn("blocked@acme.test", ignoredEmails)
 
+    def test_robots_txt_group_is_matched_by_the_crawlers_own_name(self):
+        RecordingHandler.pages = {
+            "/robots.txt": b"User-agent: MailGrab\nDisallow: /no-mailgrab\n\n"
+                           b"User-agent: OtherBot\nDisallow: /no-other\n\n"
+                           b"User-agent: *\nDisallow:\n",
+            "/": b'<html><body><a href="/no-mailgrab">m</a><a href="/no-other">o</a></body></html>',
+            "/no-mailgrab": b"<html><body>mailgrab@acme.test</body></html>",
+            "/no-other": b"<html><body>other@acme.test</body></html>",
+        }
+        run_mailgrab_argv(["--url", self.base, "--depth", "10"])
+        self.assertEqual(self._resultsJson()["emails"], ["other@acme.test"])
+
+        # A custom --user-agent is matched by its own name too
+        run_mailgrab_argv(["--url", self.base, "--depth", "10", "--user-agent",
+                           "Mozilla/5.0 (compatible; OtherBot/1.0; +https://acme.test)"])
+        self.assertEqual(self._resultsJson()["emails"], ["mailgrab@acme.test"])
+
 
 class RobustnessTest(MailGrabTestCase):
     def test_user_agent_header_and_retry_on_5xx(self):
@@ -528,13 +545,13 @@ class SmarterDiscoveryTest(MailGrabTestCase):
                 "/p1": b"<html><body>same@acme.test</body></html>",
                 "/other": b"<html><body>other@acme.test</body></html>",
             }
-            os.environ["MAILGRAB_DELAY"] = "0.5"
+            os.environ["MAILGRAB_DELAY"] = "3"
             start = time.time()
             run_mailgrab_argv(["--url", self.base, "--depth", "3"], expectNoPrompts=True)
             elapsed = time.time() - start
-            # same-domain p1 and cross-domain /other are two DIFFERENT domains -- neither
-            # should wait on the other's 0.5s delay, so this should be much faster than 1s
-            self.assertLess(elapsed, 0.8, "delay compounded across unrelated domains")
+            # same-domain p1 waits 3s after "/"; cross-domain /other must not wait on top of
+            # that. The delay is long so that a slow machine can't look like a second wait.
+            self.assertLess(elapsed, 5.9, "delay compounded across unrelated domains")
         finally:
             RecordingHandler.pages = {}
 
