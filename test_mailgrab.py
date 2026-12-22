@@ -240,6 +240,23 @@ class CrawlCorrectnessTest(MailGrabTestCase):
         ignoredEmails = self._resultsJson()["emails"]
         self.assertIn("blocked@acme.test", ignoredEmails)
 
+    def test_robots_txt_group_is_matched_by_the_crawlers_own_name(self):
+        RecordingHandler.pages = {
+            "/robots.txt": b"User-agent: MailGrab\nDisallow: /no-mailgrab\n\n"
+                           b"User-agent: OtherBot\nDisallow: /no-other\n\n"
+                           b"User-agent: *\nDisallow:\n",
+            "/": b'<html><body><a href="/no-mailgrab">m</a><a href="/no-other">o</a></body></html>',
+            "/no-mailgrab": b"<html><body>mailgrab@acme.test</body></html>",
+            "/no-other": b"<html><body>other@acme.test</body></html>",
+        }
+        run_mailgrab_argv(["--url", self.base, "--depth", "10"])
+        self.assertEqual(self._resultsJson()["emails"], ["other@acme.test"])
+
+        # A custom --user-agent is matched by its own name too
+        run_mailgrab_argv(["--url", self.base, "--depth", "10", "--user-agent",
+                           "Mozilla/5.0 (compatible; OtherBot/1.0; +https://acme.test)"])
+        self.assertEqual(self._resultsJson()["emails"], ["mailgrab@acme.test"])
+
 
 class RobustnessTest(MailGrabTestCase):
     def test_user_agent_header_and_retry_on_5xx(self):
