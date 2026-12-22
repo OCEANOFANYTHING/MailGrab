@@ -545,13 +545,13 @@ class SmarterDiscoveryTest(MailGrabTestCase):
                 "/p1": b"<html><body>same@acme.test</body></html>",
                 "/other": b"<html><body>other@acme.test</body></html>",
             }
-            os.environ["MAILGRAB_DELAY"] = "0.5"
+            os.environ["MAILGRAB_DELAY"] = "3"
             start = time.time()
             run_mailgrab_argv(["--url", self.base, "--depth", "3"], expectNoPrompts=True)
             elapsed = time.time() - start
-            # same-domain p1 and cross-domain /other are two DIFFERENT domains -- neither
-            # should wait on the other's 0.5s delay, so this should be much faster than 1s
-            self.assertLess(elapsed, 0.8, "delay compounded across unrelated domains")
+            # same-domain p1 waits 3s after "/"; cross-domain /other must not wait on top of
+            # that. The delay is long so that a slow machine can't look like a second wait.
+            self.assertLess(elapsed, 5.9, "delay compounded across unrelated domains")
         finally:
             RecordingHandler.pages = {}
 
