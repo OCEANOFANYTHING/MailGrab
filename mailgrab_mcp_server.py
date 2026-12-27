@@ -26,11 +26,12 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
 MAILGRAB_PATH = Path(__file__).resolve().parent / "MailGrab.py"
 
-server = FastMCP(
+server = MCPServer(
     "mailgrab",
     instructions=(
         "Harvests email addresses (and related LinkedIn/Twitter/contact-page links) "
@@ -186,7 +187,7 @@ def crawl_website(
                     timeout=subprocessTimeout, stdin=subprocess.DEVNULL,
                 )
             except subprocess.TimeoutExpired:
-                raise RuntimeError(
+                raise ToolError(
                     "MailGrab crawl of {} timed out after {}s (depth={}, concurrency={}, "
                     "timeout={}); try a smaller depth, a higher concurrency, or a lower "
                     "per-request timeout".format(
@@ -195,12 +196,12 @@ def crawl_website(
             if result.returncode != 0:
                 message = _cleanSubprocessMessage(result) or \
                     "MailGrab exited with code {}".format(result.returncode)
-                raise RuntimeError("MailGrab crawl of {} failed: {}".format(url, message))
+                raise ToolError("MailGrab crawl of {} failed: {}".format(url, message))
 
             if os.path.exists(os.path.join(workDir, "_results.json")):
                 break
             if not attemptsLeft:
-                raise RuntimeError(
+                raise ToolError(
                     "MailGrab finished but produced no results for {} ({})".format(
                         url, _cleanSubprocessMessage(result) or "no diagnostic output"))
 

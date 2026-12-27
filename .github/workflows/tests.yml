@@ -25,3 +25,5 @@ jobs:
       - run: python install/install.py
       - run: python test_mailgrab.py
       - run: python MailGrab.py --help
+      # The MCP tests need the internet; this at least catches a broken import.
+      - run: python -c "import mailgrab_mcp_server"

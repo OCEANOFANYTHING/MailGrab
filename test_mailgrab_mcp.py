@@ -14,6 +14,7 @@ import asyncio
 import http.server
 import json
 import os
+import sys
 import threading
 import time
 import unittest
@@ -48,7 +49,7 @@ def start_server():
 
 async def call_tool(toolName, arguments):
     """Launches the real MCP server subprocess, calls one tool, returns its result."""
-    params = StdioServerParameters(command="python", args=[SERVER_PATH])
+    params = StdioServerParameters(command=sys.executable, args=[SERVER_PATH])
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
@@ -56,7 +57,7 @@ async def call_tool(toolName, arguments):
 
 
 async def list_tools():
-    params = StdioServerParameters(command="python", args=[SERVER_PATH])
+    params = StdioServerParameters(command=sys.executable, args=[SERVER_PATH])
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
@@ -65,7 +66,7 @@ async def list_tools():
 
 def toolResultToDict(result):
     """MCP tool results carry their payload as a list of content blocks; the
-    structured dict FastMCP returns shows up as a single text block of JSON."""
+    structured dict the server returns shows up as a single text block of JSON."""
     text = result.content[0].text
     return json.loads(text)
 
@@ -82,11 +83,11 @@ class MCPServerTest(unittest.TestCase):
         names = [t.name for t in result.tools]
         self.assertIn("crawl_website", names)
         tool = next(t for t in result.tools if t.name == "crawl_website")
-        self.assertIn("url", tool.inputSchema["properties"])
-        self.assertIn("url", tool.inputSchema.get("required", []))
+        self.assertIn("url", tool.input_schema["properties"])
+        self.assertIn("url", tool.input_schema.get("required", []))
         # depth/same_domain etc. must NOT be required -- callers should be able to
         # invoke this with just a url and get sane defaults
-        self.assertNotIn("depth", tool.inputSchema.get("required", []))
+        self.assertNotIn("depth", tool.input_schema.get("required", []))
 
     def test_crawl_returns_structured_results(self):
         RecordingHandler.pages = {
@@ -94,7 +95,7 @@ class MCPServerTest(unittest.TestCase):
             "/contact": b"<html><body>contact@acme.test</body></html>",
         }
         result = asyncio.run(call_tool("crawl_website", {"url": self.base, "depth": 5}))
-        self.assertFalse(result.isError, f"tool call reported an error: {result}")
+        self.assertFalse(result.is_error, f"tool call reported an error: {result}")
         data = toolResultToDict(result)
         self.assertEqual(set(data["emails"]), {"a@acme.test", "contact@acme.test"})
         self.assertEqual(data["email_count"], 2)
@@ -109,14 +110,14 @@ class MCPServerTest(unittest.TestCase):
         }
         # No same_domain argument passed -- the MCP tool's own default (True) should apply
         result = asyncio.run(call_tool("crawl_website", {"url": self.base, "depth": 5}))
-        self.assertFalse(result.isError)
+        self.assertFalse(result.is_error)
         data = toolResultToDict(result)
         self.assertFalse(any("offsite.invalid" in u for u in data["scrapped_urls"]))
 
     def test_invalid_input_raises_a_clear_error(self):
         result = asyncio.run(call_tool(
             "crawl_website", {"url": self.base, "depth": 1, "proxy": "not-a-proxy-url"}))
-        self.assertTrue(result.isError)
+        self.assertTrue(result.is_error)
         message = result.content[0].text
         self.assertIn("proxy", message.lower())
 
@@ -136,8 +137,8 @@ class MCPServerTest(unittest.TestCase):
             )
 
         resultA, resultB = asyncio.run(both())
-        self.assertFalse(resultA.isError)
-        self.assertFalse(resultB.isError)
+        self.assertFalse(resultA.is_error)
+        self.assertFalse(resultB.is_error)
         dataA, dataB = toolResultToDict(resultA), toolResultToDict(resultB)
         self.assertEqual(dataA["emails"], ["alpha@acme.test"])
         self.assertEqual(dataB["emails"], ["beta@acme.test"])
