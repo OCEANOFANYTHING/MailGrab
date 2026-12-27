@@ -1,0 +1,28 @@
+name: Task for contributors
+description: For maintainers. A piece of work somebody else can pick up.
+labels: [help wanted]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where to start
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done means
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How to test it
+    validations:
+      required: true

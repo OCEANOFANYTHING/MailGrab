@@ -1,0 +1,50 @@
+name: Something doesn't work
+description: Report a bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out real people's email addresses, also in the log.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      placeholder: |
+        1. Run python MailGrab.py --url ... ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MailGrab version
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and Python version, for example Windows 11 with Python 3.14
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - "It misses an address that is on the page"
+        - "It reports something that is no address"
+        - "Crawling: which pages it visits"
+        - "The output files"
+        - "The MCP server, with an AI agent"
+        - "Installing"
+        - "Somewhere else"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Log, screenshots or anything else
