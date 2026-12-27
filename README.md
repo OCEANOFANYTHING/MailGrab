@@ -162,6 +162,14 @@ python mailgrab_mcp_server.py
 
 See The **[GitHub Wiki](https://github.com/OCEANOFANYTHING/MailGrab/wiki)**'s "MCP Server" Page For How To Point Your Agent Of Choice At It.
 
+## Contributing
+
+Bug reports, testing, documentation and code are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to start, and the [good first issues](https://github.com/OCEANOFANYTHING/MailGrab/contribute) say where to begin and how to test.
+
+## Contributors
+
+People who have helped, listed with their permission. The list starts empty: [be the first](CONTRIBUTING.md).
+
 # Attribute
 
 ## This Tool Mail Grab Is Made ***By OCEAN OF ANYTHING*** (***Nakshatra Ranjan Saha***)
